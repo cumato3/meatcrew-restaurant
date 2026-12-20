@@ -1,0 +1,101 @@
+<%- include("../partials/header") %>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <p class="eyebrow">AUTHENTIC TEXAS BBQ</p>
+    <h1>МЯСО.<br><span>ДЫМ. ХАРАКТЕР.</span></h1>
+    <p class="hero-description">Готовим по техасским традициям: долго, при низкой температуре и только на настоящем древесном дыму.</p>
+    <div class="hero-actions">
+      <a class="button button-light" href="#about">О ресторане</a>
+      <a class="text-link" href="#gallery">Смотреть галерею <span>↗</span></a>
+    </div>
+  </div>
+  <div class="hero-stamp">LOW<br><span>&</span><br>SLOW</div>
+  <div class="hero-bottom"><span>01 / 04</span><span>REAL SMOKE. REAL MEAT.</span></div>
+</section>
+
+<section class="intro section container" id="about">
+  <div class="section-kicker">01 — О РЕСТОРАНЕ</div>
+  <div class="intro-grid">
+    <div>
+      <h2>МЫ НЕ СПЕШИМ.<br><span>И ВАМ НЕ СОВЕТУЕМ.</span></h2>
+    </div>
+    <div class="intro-copy">
+      <p class="lead">MeatCrew — место для тех, кто ценит честное мясо и настоящий вкус барбекю.</p>
+      <p>Мы готовим в техасских смокерах, используя проверенные техники low & slow. Каждый кусок проводит часы в дыму, чтобы стать мягким, сочным и насыщенным вкусом.</p>
+      <a class="under-link" href="#smoke">Узнать о нашем подходе <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="smoke-section" id="smoke">
+  <div class="smoke-image"></div>
+  <div class="smoke-content">
+    <p class="eyebrow">THE ART OF SMOKING</p>
+    <h2>СЕКРЕТ —<br>В ТЕРПЕНИИ.</h2>
+    <p>Техасский смокер, отборная древесина и много часов при низкой температуре. Никаких коротких путей. Только правильный дым и уважение к продукту.</p>
+    <div class="smoke-stats">
+      <div><strong>LOW</strong><span>низкая температура</span></div>
+      <div><strong>SLOW</strong><span>долгое приготовление</span></div>
+      <div><strong>REAL</strong><span>настоящий древесный дым</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container gallery-section" id="gallery">
+  <div class="section-heading">
+    <div><div class="section-kicker">02 — В ГЛАВНЫХ РОЛЯХ</div><h2>ГАЛЕРЕЯ <span>ВО ВКУСЕ</span></h2></div>
+    <span class="heading-note">Мясо говорит само за себя.</span>
+  </div>
+  <div class="gallery-grid">
+    <% gallery.forEach((item, index) => { %>
+      <article class="gallery-card <%= index === 0 ? 'gallery-featured' : '' %>">
+        <img src="<%= item.image %>" alt="<%= item.title %>" loading="lazy">
+        <div class="gallery-caption"><span><%= item.title %></span><small><%= item.description || "MeatCrew BBQ" %></small></div>
+      </article>
+    <% }) %>
+  </div>
+  <% if (gallery.length === 0) { %><p class="empty-note">Галерея скоро наполнится фотографиями.</p><% } %>
+</section>
+
+<section class="news-section" id="news">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="section-kicker section-kicker-light">03 — ЧТО НОВОГО</div><h2>ЖИЗНЬ <span>MEATCREW</span></h2></div>
+      <span class="heading-note">Новости, события и дымные истории.</span>
+    </div>
+    <div class="news-grid">
+      <% news.forEach(item => { %>
+        <article class="news-card">
+          <span class="news-date"><%= item.date %></span>
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+          <span class="news-arrow">↗</span>
+        </article>
+      <% }) %>
+    </div>
+    <% if (news.length === 0) { %><p class="empty-note empty-light">Новости скоро появятся.</p><% } %>
+  </div>
+</section>
+
+<section class="contact-section section container" id="contact">
+  <div class="contact-info">
+    <div class="section-kicker">04 — БУДЕМ НА СВЯЗИ</div>
+    <h2>ЕСТЬ<br><span>ВОПРОС?</span></h2>
+    <p>Напишите нам. Обсудим бронь, мероприятие или просто хороший кусок мяса.</p>
+    <div class="contact-detail"><small>ТЕЛЕФОН</small><a href="tel:+79990000000">+7 (999) 000-00-00</a></div>
+    <div class="contact-detail"><small>АДРЕС</small><span>Суворовская улица,19c2</span></div>
+  </div>
+  <form class="contact-form" action="/contact" method="POST">
+    <% if (success) { %><div class="form-success">Сообщение отправлено. Спасибо!</div><% } %>
+    <% if (typeof success !== "undefined" && !success && false) { %><div class="form-error">Проверьте заполнение формы.</div><% } %>
+    <label>Ваше имя<input type="text" name="name" placeholder="Как к вам обращаться?" minlength="2" maxlength="80" required></label>
+    <label>Email<input type="email" name="email" placeholder="mail@example.com" maxlength="120" required></label>
+    <label>Сообщение<textarea name="message" rows="4" placeholder="Расскажите, что вас интересует..." minlength="10" maxlength="2000" required></textarea></label>
+    <button class="button button-dark" type="submit">Отправить сообщение <span>→</span></button>
+    <small class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку данных для ответа на обращение.</small>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

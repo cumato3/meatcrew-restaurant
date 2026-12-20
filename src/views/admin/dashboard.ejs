@@ -1,0 +1,49 @@
+<%- include("../partials/header") %>
+<section class="admin-page container">
+  <div class="admin-top">
+    <div><div class="section-kicker">MEATCREW / ADMIN</div><h1>ПАНЕЛЬ <span>УПРАВЛЕНИЯ</span></h1></div>
+    <form action="/admin/logout" method="POST"><button class="button button-outline" type="submit">Выйти</button></form>
+  </div>
+
+  <section class="admin-block" id="gallery-admin">
+    <h2>Галерея <span class="admin-count"><%= gallery.length %></span></h2>
+    <form class="admin-add-form" action="/admin/gallery" method="POST">
+      <input name="title" placeholder="Название фотографии" required maxlength="100">
+      <input name="image" type="url" placeholder="URL изображения (https://...)" required>
+      <input name="description" placeholder="Короткое описание" maxlength="300">
+      <button class="button button-dark" type="submit">Добавить</button>
+    </form>
+    <div class="admin-list">
+      <% gallery.forEach(item => { %>
+        <div class="admin-list-row"><img src="<%= item.image %>" alt=""><div><strong><%= item.title %></strong><small><%= item.description %></small></div><form action="/admin/gallery/<%= item.id %>/delete" method="POST"><button class="delete-button" type="submit">Удалить</button></form></div>
+      <% }) %>
+      <% if (!gallery.length) { %><p>Пока нет элементов галереи.</p><% } %>
+    </div>
+  </section>
+
+  <section class="admin-block" id="news-admin">
+    <h2>Новости <span class="admin-count"><%= news.length %></span></h2>
+    <form class="admin-add-form news-add-form" action="/admin/news" method="POST">
+      <input name="title" placeholder="Заголовок новости" required maxlength="120">
+      <textarea name="text" placeholder="Текст новости" required maxlength="1000"></textarea>
+      <button class="button button-dark" type="submit">Добавить новость</button>
+    </form>
+    <div class="admin-list">
+      <% news.forEach(item => { %>
+        <div class="admin-list-row"><div class="admin-date"><%= item.date %></div><div><strong><%= item.title %></strong><small><%= item.text %></small></div><form action="/admin/news/<%= item.id %>/delete" method="POST"><button class="delete-button" type="submit">Удалить</button></form></div>
+      <% }) %>
+      <% if (!news.length) { %><p>Пока нет новостей.</p><% } %>
+    </div>
+  </section>
+
+  <section class="admin-block" id="messages-admin">
+    <h2>Сообщения посетителей <span class="admin-count"><%= messages.length %></span></h2>
+    <div class="admin-list">
+      <% messages.forEach(item => { %>
+        <article class="message-row"><div><strong><%= item.name %></strong> <a href="mailto:<%= item.email %>"><%= item.email %></a><small><%= new Date(item.createdAt).toLocaleString("ru-RU") %></small></div><p><%= item.message %></p></article>
+      <% }) %>
+      <% if (!messages.length) { %><p>Сообщений пока нет.</p><% } %>
+    </div>
+  </section>
+</section>
+<%- include("../partials/footer") %>

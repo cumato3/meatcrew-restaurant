@@ -1,0 +1,13 @@
+<%- include("../partials/header") %>
+<section class="admin-login container">
+  <div class="section-kicker">MEATCREW / ADMIN</div>
+  <h1>ВХОД В <span>АДМИН-ПАНЕЛЬ</span></h1>
+  <p>Раздел доступен только администратору ресторана.</p>
+  <% if (error) { %><div class="form-error">Неверный логин или пароль.</div><% } %>
+  <form class="contact-form login-form" action="/admin/login" method="POST">
+    <label>Логин<input name="username" autocomplete="username" required></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button button-dark" type="submit">Войти</button>
+  </form>
+</section>
+<%- include("../partials/footer") %>
